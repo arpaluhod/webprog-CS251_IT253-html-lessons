@@ -98,3 +98,45 @@ html {
 .gallery-grid .frame:hover img {
   transform: scale(1.06);
 }
+
+/* --- Hobbies: retro 8-bit hover thought-bubbles --- */
+.hobby-wrap{position:relative;display:inline-flex;cursor:default}
+
+.hobby-pop{
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + 22px);
+  transform:translate(-50%,6px);
+  width:150px;
+  background:var(--panel);
+  border:4px solid var(--gold);
+  clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px));
+  padding:14px 10px 10px;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease;
+  z-index:30;
+}
+
+.hobby-pop::before,
+.hobby-pop::after{
+  content:'';
+  position:absolute;
+  left:50%;
+  background:var(--gold);
+}
+.hobby-pop::before{width:12px;height:12px;bottom:-10px;transform:translateX(-50%)}
+.hobby-pop::after{width:7px;height:7px;bottom:-19px;transform:translateX(-50%)}
+
+.hobby-pop__icon{display:block;width:44px;height:auto;margin:0 auto 8px}
+.hobby-pop__label{display:block;font-size:10px;line-height:1.5;color:var(--text-dim)}
+
+.hobby-wrap:hover .hobby-pop{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+.px-a{fill:var(--gold)}
+.px-b{fill:var(--ink)}
+.px-c{fill:var(--ember)}
