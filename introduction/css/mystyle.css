@@ -107,12 +107,6 @@ html {
   vertical-align:top;
 }
 
-
-
-
-
-
-
 .hobby-drawer{
   width:220px;
   max-height:0;
@@ -136,99 +130,63 @@ html {
   background:var(--panel);
 }
 
-.hobby-drawer__viewer img{
+.hobby-drawer__viewer img,
+.hobby-drawer__viewer video{
   position:absolute;
   inset:0;
   width:100%;
   height:100%;
   object-fit:cover;
   opacity:0;
-  animation:hobbyCycle 9s infinite;
+  animation-iteration-count:infinite;
+  animation-name:hobbyCycle3;
+  animation-duration:9s;
 }
 
-.hobby-drawer__viewer img,
-.hobby-drawer__viewer video {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  opacity:0;
-  inset:0;
-  animation-iteration-count: infinite;
-  animation-name:hobbyCycle;  
-  animation-duration: 9s;
-}
+/* Each photo's turn in line - works no matter how many photos a tile has */
+.hobby-drawer__viewer :nth-child(1){animation-delay:0s}
+.hobby-drawer__viewer :nth-child(2){animation-delay:3s}
+.hobby-drawer__viewer :nth-child(3){animation-delay:6s}
+.hobby-drawer__viewer :nth-child(4){animation-delay:9s}
+.hobby-drawer__viewer :nth-child(5){animation-delay:12s}
+.hobby-drawer__viewer :nth-child(6){animation-delay:15s}
 
-.hobby-drawer__viewer img:nth-child(1),
-.hobby-drawer__viewer video:nth-child(1) {
-  animation-delay: 0s;
-}
-.hobby-drawer__viewer img:nth-child(2),
-.hobby-drawer__viewer video:nth-child(2) {
-  animation-delay: 3s;  
-}
-.hobby-drawer__viewer img:nth-child(3),
-.hobby-drawer__viewer video:nth-child(3) {
-  animation-delay: 6s;
-}
-.hobby-drawer__viewer img:nth-child(4),
-.hobby-drawer__viewer video:nth-child(4) {
-  animation-delay: 9s;
-}
-.hobby-drawer__viewer img:nth-child(5),
-.hobby-drawer__viewer video:nth-child(5) {  
-  animation-delay: 12s;
-}
-.hobby-drawer__viewer img:nth-child(6),
-.hobby-drawer__viewer video:nth-child(6) {  
-  animation-delay: 15s; 
-}
+/* Add class="hobby-drawer__viewer count-N" matching how many photos/videos are inside.
+   Default (no class) assumes 3. Covers up to 6 - add another tier below if you need more. */
+.hobby-drawer__viewer.count-4 img,
+.hobby-drawer__viewer.count-4 video{animation-name:hobbyCycle4;animation-duration:12s}
 
-.hobbydrawer__viewer.count-4 img,
-.hobbydrawer__viewer.count-4 video {
-  animation-duration: 12s;
+.hobby-drawer__viewer.count-5 img,
+.hobby-drawer__viewer.count-5 video{animation-name:hobbyCycle5;animation-duration:15s}
+
+.hobby-drawer__viewer.count-6 img,
+.hobby-drawer__viewer.count-6 video{animation-name:hobbyCycle6;animation-duration:18s}
+
+@keyframes hobbyCycle3{
+  0%{opacity:0}
+  6%{opacity:1}
+  28%{opacity:1}
+  34%{opacity:0}
+  100%{opacity:0}
 }
-
-.hobbydrawer__viewer.count-5 img,
-.hobbydrawer__viewer.count-5 video {
-  animation-duration: 15s;
+@keyframes hobbyCycle4{
+  0%{opacity:0}
+  4%{opacity:1}
+  21%{opacity:1}
+  26%{opacity:0}
+  100%{opacity:0}
 }
-
-.hobbydrawer__viewer.count-6 img,
-.hobbydrawer__viewer.count-6 video {
-  animation-duration: 18s;
+@keyframes hobbyCycle5{
+  0%{opacity:0}
+  4%{opacity:1}
+  17%{opacity:1}
+  20%{opacity:0}
+  100%{opacity:0}
 }
-
-@keyframes hobbyCycle3 {
-  0% { opacity: 0; }
-  6% { opacity: 1; }
-  28% { opacity: 1; }
-  34% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes hobbyCycle6{
+  0%{opacity:0}
+  3%{opacity:1}
+  14%{opacity:1}
+  17%{opacity:0}
+  100%{opacity:0}
 }
-
-@keyframes hobbyCycle4 {
-  0% { opacity: 0; }
-  6% { opacity: 1; }
-  28% { opacity: 1; }
-  34% { opacity: 0; }
-  100% { opacity: 0; }
-}
-
-@keyframes hobbyCycle5 {
-  0% { opacity: 0; }
-  6% { opacity: 1; }
-  28% { opacity: 1; }
-  34% { opacity: 0; }
-  100% { opacity: 0; }
-}
-
-@keyframes hobbyCycle6 {
-  0% { opacity: 0; }
-  6% { opacity: 1; }
-  28% { opacity: 1; }
-  34% { opacity: 0; }
-  100% { opacity: 0; }
-}
-
-
-
