@@ -1,10 +1,156 @@
 <!DOCTYPE html>
-<html>    
-<head>    
-<title>Page Title</title>    
-</head>    
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alnajie Dale Simone Paluhod</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ink:#1B1730;
+  --panel:#241F3D;
+  --line:#3A3360;
+  --text:#EDE9F7;
+  --text-dim:#B9B3D9;
+  --gold:#E8B94B;
+  --ember:#E85D75;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  height:100%;
+  background:var(--ink);
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  overflow:hidden;
+}
+body{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.bg-glow{
+  position:fixed;
+  inset:-20%;
+  z-index:0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(232,185,75,.14), transparent 35%),
+    radial-gradient(circle at 80% 70%, rgba(232,93,117,.14), transparent 35%);
+  animation:drift 12s ease-in-out infinite alternate;
+}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(3%,-3%) scale(1.08)}}
+
+.scanlines{
+  position:fixed;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.15) 0px, rgba(0,0,0,.15) 1px, transparent 1px, transparent 3px);
+  mix-blend-mode:overlay;opacity:.5;
+}
+.vignette{
+  position:fixed;inset:0;pointer-events:none;z-index:49;
+  background:radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.65) 100%);
+}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;z-index:60;pointer-events:none}
+.flash.fire{animation:flashOut .5s ease forwards}
+@keyframes flashOut{0%{opacity:1}100%{opacity:0}}
+
+.stage{position:relative;z-index:10;width:min(640px,92vw);text-align:center}
+
+#boot{
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(9px,2vw,12px);
+  line-height:2.1;
+  color:var(--gold);
+  text-align:left;
+  min-height:200px;
+}
+#boot .line{opacity:0;white-space:pre-wrap;word-break:break-word}
+#boot .line.shown{opacity:1}
+#boot .cursor{display:inline-block;width:7px;height:12px;background:var(--gold);vertical-align:middle;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+
+#cutscene{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+}
+#cutscene.active{opacity:1;pointer-events:auto;transition:opacity .4s ease}
+
+.kicker{
+  font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:4px;
+  color:var(--ember);opacity:0;transform:translateY(10px);
+}
+.title-main{
+  position:relative;
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(18px,5.6vw,36px);
+  margin:18px 0;color:var(--text);
+  opacity:0;transform:translateY(14px);
+  letter-spacing:1px;line-height:1.5;
+  text-shadow:0 0 18px rgba(232,185,75,.55);
+}
+.subtitle{font-size:15px;color:var(--text-dim);opacity:0;transform:translateY(10px)}
+
+.reveal{animation:revealUp .7s ease forwards}
+@keyframes revealUp{to{opacity:1;transform:translateY(0)}}
+
+.glitch::before,.glitch::after{
+  content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;
+}
+.glitch::before{color:var(--ember);clip-path:inset(0 0 60% 0);transform:translate(-2px,-1px);animation:glitchTop 2.6s infinite linear}
+.glitch::after{color:#5DE8D0;clip-path:inset(60% 0 0 0);transform:translate(2px,1px);animation:glitchBot 2.9s infinite linear}
+@keyframes glitchTop{0%,90%,100%{opacity:0}92%{opacity:1;transform:translate(-3px,-1px)}96%{opacity:0}}
+@keyframes glitchBot{0%,88%,100%{opacity:0}90%{opacity:1;transform:translate(3px,1px)}94%{opacity:0}}
+
+#enter-btn{
+  margin-top:26px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;
+  display:inline-block;padding:14px 32px;color:var(--ink);background:var(--gold);
+  text-decoration:none;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+  opacity:0;transform:translateY(10px);
+}
+#enter-btn.reveal{animation:revealUp .6s ease forwards, pulse 2s ease-in-out .6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(232,185,75,0)}50%{box-shadow:0 0 26px rgba(232,185,75,.55)}}
+
+#skip{
+  position:fixed;bottom:18px;right:20px;z-index:55;font-size:11px;color:var(--text-dim);
+  font-family:'Space Grotesk',sans-serif;background:none;border:1px solid var(--line);
+  padding:8px 14px;border-radius:999px;cursor:pointer;opacity:.7;
+}
+#skip:hover{opacity:1;border-color:var(--gold);color:var(--gold)}
+
+#boot{cursor:pointer}
+</style>
+</head>
 <body>
-<h1>My First WEBPROG Heading</h1>
-<p>My first paragraph.</p>
-</body>    
-</html>   
+
+<div class="bg-glow"></div>
+<div class="vignette"></div>
+<div class="scanlines"></div>
+<div class="flash" id="flash"></div>
+
+<div class="stage">
+  <div id="boot" title="Click to skip"></div>
+
+  <div id="cutscene">
+    <div class="kicker">COMMANDER FILE LOCATED</div>
+    <h1 class="title-main glitch" data-text="ALNAJIE DALE PALUHOD">ALNAJIE DALE PALUHOD</h1>
+    <p class="subtitle">IT Student &middot; Builder &middot; Lv. 679</p>
+    <a href="../introduction/index.html" id="enter-btn">ENTER PROFILE &rarr;</a>
+  </div>
+</div>
+
+<button id="skip" type="button">SKIP &gt;&gt;</button>
+
+<noscript>
+  <p style="position:relative;z-index:10;text-align:center;">
+    <a href="../introduction/index.html" style="color:#E8B94B;">Enter profile &rarr;</a>
+  </p>
+</noscript>
+
+<script src="js/home.js"></script>
+
+</body>
+</html>
