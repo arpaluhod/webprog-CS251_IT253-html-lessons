@@ -274,41 +274,6 @@
 </div>
 </div>
 </section>
-
-<section id="guestbook" class="panel">
-<h2>Use of Vue.js</h2>
-<div class="ai-credit">
-<div class="ai-credit__mark" aria-hidden="true">
-<svg viewBox="0 0 24 24"><path d="M1.5 4h3.6L12 16.4 18.9 4h3.6L12 22Z" fill="#41B883"/><path d="M5.1 4h3.3L12 10.3 15.6 4h3.3L12 16.4Z" fill="#35495E"/></svg>
-</div>
-<div class="ai-credit__body">
-<div class="ai-credit__name">Vue.js</div>
-<div class="ai-credit__by">Front-end framework</div>
-<p class="ai-credit__desc">Powers the click-to-enlarge Picture Gallery above and the live guestbook below.</p>
-</div>
-</div>
-
-<div id="guestbook-app" class="guestbook">
-<p v-if="!configured" class="guestbook__status">This guestbook isn't connected to a database yet &mdash; see <code>js/vue-app.js</code> to hook up a free Firebase project.</p>
-<template v-else>
-<form class="guestbook__form" @submit.prevent="submitEntry">
-<input class="guestbook__input" type="text" v-model.trim="name" placeholder="Your name" maxlength="40" required>
-<textarea class="guestbook__input guestbook__textarea" v-model.trim="message" placeholder="Leave a message..." maxlength="280" rows="3" required></textarea>
-<button class="guestbook__submit" type="submit" :disabled="sending">{{ sending ? 'Posting...' : 'Sign the Guestbook' }}</button>
-<p class="guestbook__error" v-if="error">{{ error }}</p>
-</form>
-
-<div class="guestbook__entries">
-<p v-if="loading" class="guestbook__status">Loading entries...</p>
-<p v-else-if="!entries.length" class="guestbook__status">No entries yet &mdash; be the first!</p>
-<div class="guestbook__entry" v-for="entry in entries" :key="entry.id">
-<div class="guestbook__entry-name">{{ entry.name }}</div>
-<div class="guestbook__entry-msg">{{ entry.message }}</div>
-</div>
-</div>
-</template>
-</div>
-</section>
  
 </main>
  
