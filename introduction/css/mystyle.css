@@ -190,3 +190,10 @@ html {
   17%{opacity:0}
   100%{opacity:0}
 }
+
+.ai-credit{display:flex;gap:18px;align-items:flex-start;border:1px solid var(--line);border-top:3px solid var(--gold);padding:20px 22px;max-width:520px}
+.ai-credit__mark{flex:none;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--ink);border:1px solid var(--line);border-radius:10px}
+.ai-credit__mark svg{width:24px;height:24px}
+.ai-credit__name{font-weight:700;font-size:17px;color:var(--text)}
+.ai-credit__by{font-size:12px;color:var(--text-dim);margin-top:1px}
+.ai-credit__desc{margin-top:8px;font-size:14px;color:var(--text-dim);line-height:1.6;max-width:none}
