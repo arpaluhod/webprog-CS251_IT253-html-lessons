@@ -19,9 +19,40 @@ body{
 *:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*{transition:none !important}}
 
-nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:var(--ink);padding:14px 16px;border-bottom:2px solid var(--line)}
+nav{position:sticky;top:0;z-index:10;background:var(--ink);padding:14px 16px;border-bottom:2px solid var(--line)}
+#nav-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 nav a{color:var(--text-dim);text-decoration:none;font-weight:600;font-size:14px;padding:12px 18px;background:var(--panel);border:1px solid var(--line);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);transition:background .15s,color .15s}
 nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+
+#nav-toggle{display:none}
+
+@media (max-width:720px){
+  nav{display:flex;align-items:center}
+
+  #nav-toggle{
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;
+    width:44px;height:40px;
+    background:linear-gradient(135deg,var(--gold),var(--ember));
+    border:none;border-radius:8px;
+    cursor:pointer;padding:0;flex:none;
+  }
+  #nav-toggle span{display:block;width:22px;height:3px;background:var(--ink);border-radius:2px;transition:transform .25s ease,opacity .2s ease}
+  #nav-toggle.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  #nav-toggle.open span:nth-child(2){opacity:0}
+  #nav-toggle.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+  #nav-links{
+    position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;flex-wrap:nowrap;
+    background:var(--ink);
+    border-bottom:2px solid var(--line);
+    padding:0 16px;gap:8px;
+    max-height:0;overflow:hidden;opacity:0;
+    transition:max-height .3s ease,opacity .25s ease,padding .3s ease;
+  }
+  #nav-links.open{max-height:500px;opacity:1;padding:14px 16px 18px}
+  nav a{text-align:center}
+}
 
 main{max-width:860px;margin:0 auto;padding:0 24px 64px}
 
